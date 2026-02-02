@@ -1,0 +1,11 @@
+{
+  "name": "smartedu",
+  "version": "1.0.0",
+  "description": "SmartEDU - Interactive Learning Platform",
+  "scripts": {
+    "dev": "python run.py",
+    "build": "pip install -r requirements.txt"
+  },
+  "buildCommand": "pip install -r requirements.txt",
+  "outputDirectory": "public"
+}

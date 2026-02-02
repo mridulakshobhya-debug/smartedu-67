@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eLearning - SmartEDU</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-wrapper">
+        <h1 style="margin-bottom: 0;" class="logo">📚 SmartEDU</h1>
+        <nav>
+          <a href="index.html">Home</a>
+          <a href="elearning.html">eLearning</a>
+          <a href="ai-tools.html">AI Tools</a>
+          <a href="chatbot.html">AI Chatbot</a>
+          <a href="login.html" style="color: var(--primary); font-weight: 600;">Login</a>
+          <a href="signup.html" class="btn btn-primary" style="padding: 0.5rem 1rem;">Sign Up</a>
+        </nav>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" style="padding-top: 2rem;">
+      <div style="margin-bottom: 2rem;">
+        <h2 style="margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;"><span style="animation: infiniteFloat 3s ease-in-out infinite;">📖</span> Interactive Learning</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Master new skills with our carefully curated lessons across 10+ subjects</p>
+
+        <!-- Premium Stats Bar -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+          <div style="background: linear-gradient(135deg, var(--primary-light), rgba(59, 130, 246, 0.05)); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--primary); animation: slideInUp 0.6s ease;">
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Your Progress</div>
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 0.5rem;">0%</div>
+          </div>
+          <div style="background: linear-gradient(135deg, rgba(0, 184, 148, 0.1), rgba(0, 184, 148, 0.05)); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--success); animation: slideInUp 0.6s ease 0.1s both;">
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Certificates</div>
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--success); margin-top: 0.5rem;">0</div>
+          </div>
+          <div style="background: linear-gradient(135deg, rgba(253, 203, 110, 0.1), rgba(253, 203, 110, 0.05)); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--warning); animation: slideInUp 0.6s ease 0.2s both;">
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Badges Earned</div>
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--warning); margin-top: 0.5rem;">0</div>
+          </div>
+          <div style="background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(108, 92, 231, 0.05)); padding: 1rem; border-radius: 12px; border-left: 4px solid var(--secondary); animation: slideInUp 0.6s ease 0.3s both;">
+            <div style="font-size: 0.85rem; color: var(--text-muted);">Total Hours</div>
+            <div style="font-size: 1.5rem; font-weight: 700; color: var(--secondary); margin-top: 0.5rem;">0h</div>
+          </div>
+        </div>
+
+        <!-- Search and Filter Bar -->
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: center;">
+          <!-- Search Bar -->
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="🔍 Search courses..." 
+            style="flex: 1; min-width: 200px; padding: 0.75rem 1rem; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 1rem; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05);"
+            onkeyup="filterCourses()"
+            onfocus="this.style.borderColor='var(--primary)'; this.style.boxShadow='0 4px 12px rgba(31, 92, 240, 0.15)'"
+            onblur="this.style.borderColor='var(--border)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'"
+          />
+
+          <!-- Subject Filter -->
+          <select 
+            id="subjectFilter" 
+            onchange="filterCourses()" 
+            style="padding: 0.75rem 1rem; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05);"
+          >
+            <option value="">All Topics</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="Python Basics">Python Basics</option>
+            <option value="Python">Python</option>
+            <option value="Web Development">Web Development</option>
+          </select>
+
+          <!-- Difficulty Filter -->
+          <select 
+            id="difficultyFilter" 
+            onchange="filterCourses()" 
+            style="padding: 0.75rem 1rem; border: 2px solid var(--border); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05);"
+          >
+            <option value="">All Levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+
+          <!-- Clear Filters -->
+          <button 
+            onclick="clearFilters()" 
+            style="padding: 0.75rem 1.5rem; background: var(--bg-secondary); border: 2px solid var(--border); border-radius: 8px; color: var(--text-primary); font-weight: 600; cursor: pointer; transition: all 0.3s; box-shadow: 0 2px 8px rgba(0,0,0,0.05);"
+            onmouseover="this.style.background='var(--primary)'; this.style.color='white'; this.style.borderColor='var(--primary)'; this.style.boxShadow='0 8px 16px rgba(31, 92, 240, 0.2)'; this.style.transform='translateY(-2px)'"
+            onmouseout="this.style.background='var(--bg-secondary)'; this.style.color='var(--text-primary)'; this.style.borderColor='var(--border)'; this.style.boxShadow='0 2px 8px rgba(0,0,0,0.05)'; this.style.transform='translateY(0)'"
+          >
+            ✕ Clear
+          </button>
+        </div>
+
+        <!-- Results Counter -->
+        <div style="margin-bottom: 1rem; padding: 0.75rem 1.25rem; background: linear-gradient(135deg, var(--primary-light), rgba(108, 92, 231, 0.05)); border-radius: 8px; display: inline-block; border-left: 3px solid var(--primary); animation: slideInUp 0.6s ease 0.2s both;">
+          <span id="resultsCount" style="color: var(--text-primary); font-weight: 600;">Showing all courses</span>
+        </div>
+      </div>
+
+      <div id="lessonsContainer" class="grid grid-3">
+        <div class="card text-center" style="grid-column: 1/-1;">
+          <p style="color: var(--text-muted);">Loading lessons...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container text-center">
+      <p style="color: var(--text-muted);">© 2026 SmartEDU - Learning Made Safe & Fun</p>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+  <script src="js/elearning.js"></script>
+</body>
+</html>
